@@ -1,0 +1,53 @@
+# Docker Compose for AgentDemo - Development Environment
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: agentdemo-postgres
+    environment:
+      POSTGRES_DB: AgentDemoDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - agentdemo-network
+
+  # AgentDemo API
+  agentdemo-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentdemo-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=AgentDemoDb;Username=postgres;Password=admin;Port=5432
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - agentdemo-network
+
+volumes:
+  postgres_data:
+
+networks:
+  agentdemo-network:
+    driver: bridge

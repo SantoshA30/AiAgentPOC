@@ -1,0 +1,69 @@
+# .dockerignore for AgentDemo solution
+
+# Build artifacts
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# Visual Studio / Visual Studio Code
+.vs/
+.vscode/
+**/*.user
+**/*.suo
+**/*.cache
+**/*.docstates
+**/*.tmp
+
+# Test results
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet packages
+**/packages/
+*.nupkg
+!packages/build/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+README*
+
+# Coverage reports
+coveragereport/
+coverage.cobertura.xml
+
+# Logs
+logs/
+*.log
+
+# Runtime generated files
+appsettings.*.json
+!appsettings.json
+!appsettings.Production.json
+
+# IDE specific files
+**/.idea/
+**/*.swp
+**/*.swo
+
+# Docker files (to avoid recursive copying)
+Dockerfile*
+docker-compose*
+.dockerignore

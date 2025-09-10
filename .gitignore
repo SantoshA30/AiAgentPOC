@@ -1,0 +1,12 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/AgentDemo/.vs
+/AgentDemo/AgentDemo.Api/bin/Debug/net9.0
+/AgentDemo/AgentDemo.Api/obj
+/AgentDemo/AgentDemo.Api/Properties
+/AgentDemo/AgentDemo.Tests/bin/Debug/net9.0
+/AgentDemo/AgentDemo.Tests/obj
+/AgentDemo/AgentDemo.Tests/TestResults
+/AgentDemo/coveragereport
